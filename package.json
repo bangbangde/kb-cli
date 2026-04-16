@@ -1,0 +1,49 @@
+{
+  "name": "kb-cli",
+  "version": "1.1.0",
+  "description": "A lightweight CLI tool for managing Markdown-based personal knowledge base with interactive mode",
+  "type": "module",
+  "bin": {
+    "kb": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "types": "./dist/cli.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "cli",
+    "knowledge-base",
+    "markdown",
+    "notes",
+    "knowledge-management",
+    "interactive",
+    "personal-knowledge-base"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.4.1",
+    "@types/inquirer": "^9.0.9",
+    "commander": "^12.0.0",
+    "execa": "^8.0.1",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
