@@ -15,7 +15,7 @@ A lightweight CLI tool for managing Markdown-based personal knowledge base.
 ### From npm
 
 ```bash
-npm install -g kb-cli
+npm install -g @kbkit/cli
 ```
 
 ### From source
@@ -39,11 +39,13 @@ kb
 ```
 
 **If no configuration file exists**, you'll be prompted to:
+
 1. **Initialize a new knowledge base** - Create a new local knowledge base
 2. **Clone a remote knowledge base** - Clone an existing knowledge base from a Git repository
 3. **Exit**
 
 **If a configuration file exists**, you'll be presented with options:
+
 1. **📝 新建笔记** - Create a new note
 2. **🔄 重建索引** - Rebuild the index file (README.md)
 3. **🚪 退出** - Exit the program
@@ -61,6 +63,7 @@ kb init [path] [--clone <url>]
 ```
 
 This will:
+
 - Create a configuration directory at a platform-specific location:
   - macOS/Linux: `~/.kb`
   - Windows: `%USERPROFILE%\.kb`
@@ -90,6 +93,7 @@ kb init C:\custom\path --clone https://github.com/username/repo.git    # Windows
 #### Configuration
 
 Configuration is stored at:
+
 - macOS/Linux: `~/.kb/config.json`
 - Windows: `%USERPROFILE%\.kb\config.json`
 
@@ -101,7 +105,8 @@ Example configuration:
 }
 ```
 
-**Note**: 
+**Note**:
+
 - The configuration directory is platform-specific and cannot be changed
 - The repository path defaults to the platform-specific location but can be customized
 - The notes directory is fixed as `notes` and cannot be changed
@@ -115,7 +120,8 @@ kb new "My Note Title"
 ```
 
 This will:
-- Generate a unique ID (format: `YYYYMMDD-xxxxxx`)
+
+- Generate a unique ID (format: `YYYYMMDD-HHMMSS`)
 - Create a markdown file with frontmatter
 - Open in your default editor (if `EDITOR` env var is set)
 
@@ -123,7 +129,7 @@ The created file will have this structure:
 
 ```markdown
 ---
-id: 20260416-a1b2c3
+id: 20260416-143052
 title: My Note Title
 tags: []
 created: 2026-04-16
@@ -142,7 +148,7 @@ kb index
 ```
 
 This will:
-- Scan all markdown files in the notes directory
+
 - Parse frontmatter
 - Generate a sorted index by creation date
 - Create/update `README.md` in the repository root
@@ -154,8 +160,8 @@ Example output:
 
 ## 最近更新
 
-- [My Note Title](notes/20260416-a1b2c3.md) - 2026-04-16
-- [Another Note](notes/20260415-xyz789.md) - 2026-04-15
+- [My Note Title](notes/20260416-143052.md) - 2026-04-16
+- [Another Note](notes/20260415-091234.md) - 2026-04-15
 ```
 
 ## Development
@@ -182,7 +188,7 @@ pnpm dev
 
 The CLI is built with a modular architecture:
 
-```
+```text
 /src
   /commands           # Command implementations
     init.ts           # Initialize knowledge base

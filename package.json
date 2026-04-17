@@ -1,5 +1,5 @@
 {
-  "name": "kb-cli",
+  "name": "@kbkit/cli",
   "version": "1.1.0",
   "description": "A lightweight CLI tool for managing Markdown-based personal knowledge base with interactive mode",
   "type": "module",
@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "clean": "rm -rf dist",
+    "clean": "node -e \"fs.rmSync('dist', {recursive:true,force:true})\"",
     "prepublishOnly": "npm run clean && npm run build"
   },
   "keywords": [
